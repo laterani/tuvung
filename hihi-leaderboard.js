@@ -1,5 +1,5 @@
 /**
- * LATERANO STUDY - UNIFIED LEADERBOARD SYSTEM (hihi-leaderboard.js)
+ * LATERANI STUDY - UNIFIED LEADERBOARD SYSTEM (hihi-leaderboard.js)
  * Bảng Xếp Hạng Toàn Hệ Sinh Thái - Neo-Brutalism Light/Dark Theme, Zero FontAwesome dependency
  */
 (function () {
@@ -207,7 +207,7 @@
       populateMonthOptions();
       return cachedUsers;
     } catch (e) {
-      console.warn('[Laterano Leaderboard] Lỗi nạp dữ liệu:', e);
+      console.warn('[Laterani Leaderboard] Lỗi nạp dữ liệu:', e);
       if (cachedUsers) return cachedUsers;
       return [];
     }
@@ -724,7 +724,7 @@
           <div class="hihi-lb-modal-header">
             <div class="hihi-lb-title">
               <span class="hihi-lb-title-icon">${SVG_TROPHY}</span>
-              <span>Bảng Xếp Hạng Laterano Study</span>
+              <span>Bảng Xếp Hạng Laterani Study</span>
             </div>
             <div class="hihi-lb-actions">
               <button type="button" class="hihi-lb-btn-icon" onclick="window.hihiLeaderboard.refresh()" title="Làm mới dữ liệu" aria-label="Làm mới bảng xếp hạng">
@@ -768,7 +768,7 @@
 
           <div class="hihi-lb-footer">
             <span id="hihiLbStatusText">Hệ thống đồng bộ trực tiếp • 0 học viên</span>
-            <span style="color:var(--color-ink, #1e1e1e);font-weight:800;">Laterano Study</span>
+            <span style="color:var(--color-ink, #1e1e1e);font-weight:800;">Laterani Study</span>
           </div>
         </div>
       `;
@@ -929,7 +929,7 @@
         bodyEl.innerHTML = `
           <div class="hihi-lb-empty">
             <div style="margin-bottom:10px;">${SVG_SPINNER}</div>
-            <div>Đang tải Bảng Vàng Laterano Study...</div>
+            <div>Đang tải Bảng Vàng Laterani Study...</div>
           </div>
         `;
       }

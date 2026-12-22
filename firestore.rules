@@ -53,7 +53,7 @@ service cloud.firestore {
       );
     }
 
-    // 1. BẢNG XẾP HẠNG TỔNG HỢP TOÀN HỆ THỐNG (LATERANO STUDY)
+    // 1. BẢNG XẾP HẠNG TỔNG HỢP TOÀN HỆ THỐNG (LATERANI STUDY)
     match /hihi_leaderboard/{uid} {
       allow read: if true;
       allow write: if isOwner(uid)

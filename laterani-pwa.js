@@ -1,12 +1,12 @@
 /**
- * LATERANO ECOSYSTEM - UNIFIED WEB APP INSTALLER & PWA BUILDER (laterano-pwa.js)
+ * LATERANI ECOSYSTEM - UNIFIED WEB APP INSTALLER & PWA BUILDER (laterani-pwa.js)
  * Tương thích Chrome/Edge (navigator.install & beforeinstallprompt) + iOS/macOS Safari + Desktop
  */
 (function () {
   'use strict';
 
-  if (window.__LATERANO_PWA_INIT__) return;
-  window.__LATERANO_PWA_INIT__ = true;
+  if (window.__LATERANI_PWA_INIT__) return;
+  window.__LATERANI_PWA_INIT__ = true;
 
   const isStandalone = () =>
     window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -28,11 +28,11 @@
   }
 
   function injectDialogStyles() {
-    if (document.getElementById('laterano-pwa-style')) return;
+    if (document.getElementById('laterani-pwa-style')) return;
     const style = document.createElement('style');
-    style.id = 'laterano-pwa-style';
+    style.id = 'laterani-pwa-style';
     style.textContent = `
-      dialog.laterano-pwa-dialog:modal {
+      dialog.laterani-pwa-dialog:modal {
         overscroll-behavior: contain;
         max-width: min(460px, calc(100vw - 24px));
         width: 100%;
@@ -44,7 +44,7 @@
         box-shadow: 0 24px 60px rgba(2, 6, 23, 0.36);
         font-family: inherit;
       }
-      dialog.laterano-pwa-dialog::backdrop {
+      dialog.laterani-pwa-dialog::backdrop {
         background: rgba(2, 6, 23, 0.62);
         backdrop-filter: blur(4px);
         overflow: hidden;
@@ -183,20 +183,20 @@
   }
 
   function getOrCreateDialog() {
-    let dialog = document.getElementById('lateranoPwaDialog');
+    let dialog = document.getElementById('lateraniPwaDialog');
     if (dialog) return dialog;
 
     injectDialogStyles();
 
-    const appTitle = (document.title || 'Laterano App').replace(/^[^\p{L}\p{N}]+/u, '').split(' - ')[0].split('|')[0].trim() || 'Laterano App';
+    const appTitle = (document.title || 'Laterani App').replace(/^[^\p{L}\p{N}]+/u, '').split(' - ')[0].split('|')[0].trim() || 'Laterani App';
     const iconLink = document.querySelector('link[rel="apple-touch-icon"], link[rel="icon"][type="image/png"]');
     const iconHref = iconLink ? iconLink.getAttribute('href') : './icons/icon-192.png';
 
     dialog = document.createElement('dialog');
-    dialog.id = 'lateranoPwaDialog';
-    dialog.className = 'laterano-pwa-dialog';
+    dialog.id = 'lateraniPwaDialog';
+    dialog.className = 'laterani-pwa-dialog';
     dialog.setAttribute('closedby', 'any');
-    dialog.setAttribute('aria-labelledby', 'lateranoPwaDialogTitle');
+    dialog.setAttribute('aria-labelledby', 'lateraniPwaDialogTitle');
 
     const wrap = document.createElement('div');
     wrap.className = 'lpwa-wrap';
@@ -213,7 +213,7 @@
 
     const meta = document.createElement('div');
     const h1 = document.createElement('h1');
-    h1.id = 'lateranoPwaDialogTitle';
+    h1.id = 'lateraniPwaDialogTitle';
     h1.className = 'lpwa-title';
     h1.textContent = `Tạo App Web — ${appTitle}`;
     const sub = document.createElement('p');
@@ -235,7 +235,7 @@
     hdr.append(appInfo, formClose);
 
     const status = document.createElement('p');
-    status.id = 'lateranoPwaStatus';
+    status.id = 'lateraniPwaStatus';
     status.className = 'lpwa-status';
     status.setAttribute('role', 'status');
 
@@ -264,7 +264,7 @@
     });
 
     const nativeBtn = document.createElement('button');
-    nativeBtn.id = 'lateranoDialogNativeInstall';
+    nativeBtn.id = 'lateraniDialogNativeInstall';
     nativeBtn.type = 'button';
     nativeBtn.className = 'lpwa-btn primary';
     nativeBtn.hidden = true;
@@ -343,9 +343,9 @@
 
   function syncInstallButtonState() {
     const headerBtn = document.getElementById('pwa-install-btn');
-    const dialog = document.getElementById('lateranoPwaDialog');
-    const dialogNativeBtn = document.getElementById('lateranoDialogNativeInstall');
-    const statusEl = document.getElementById('lateranoPwaStatus');
+    const dialog = document.getElementById('lateraniPwaDialog');
+    const dialogNativeBtn = document.getElementById('lateraniDialogNativeInstall');
+    const statusEl = document.getElementById('lateraniPwaStatus');
     const runningStandalone = isStandalone();
     const canNativePrompt = Boolean(supportsWebInstall || deferredInstallPrompt);
 
@@ -379,12 +379,12 @@
   function bindControls() {
     injectDialogStyles();
     const headerBtn = document.getElementById('pwa-install-btn');
-    if (headerBtn && !headerBtn.dataset.lateranoPwaBound) {
-      headerBtn.dataset.lateranoPwaBound = '1';
+    if (headerBtn && !headerBtn.dataset.lateraniPwaBound) {
+      headerBtn.dataset.lateraniPwaBound = '1';
       headerBtn.addEventListener('click', async () => {
         if (supportsWebInstall || deferredInstallPrompt) {
           const dialog = getOrCreateDialog();
-          const statusEl = document.getElementById('lateranoPwaStatus');
+          const statusEl = document.getElementById('lateraniPwaStatus');
           const handled = await triggerNativeInstall(headerBtn, statusEl);
           if (handled) return;
           if (!dialog.open) dialog.showModal();
@@ -397,11 +397,11 @@
     }
 
     const dialog = getOrCreateDialog();
-    const dialogNativeBtn = document.getElementById('lateranoDialogNativeInstall');
+    const dialogNativeBtn = document.getElementById('lateraniDialogNativeInstall');
     if (dialogNativeBtn && !dialogNativeBtn.dataset.boundClick) {
       dialogNativeBtn.dataset.boundClick = '1';
       dialogNativeBtn.addEventListener('click', async () => {
-        const statusEl = document.getElementById('lateranoPwaStatus');
+        const statusEl = document.getElementById('lateraniPwaStatus');
         await triggerNativeInstall(dialogNativeBtn, statusEl);
       });
     }
@@ -420,7 +420,7 @@
     syncInstallButtonState();
   });
 
-  window.openLateranoWebAppModal = function () {
+  window.openLateraniWebAppModal = function () {
     const dialog = getOrCreateDialog();
     syncInstallButtonState();
     if (!dialog.open) dialog.showModal();
