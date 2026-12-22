@@ -1,0 +1,176 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function validScore(v) {
+      return v is number && v >= 0 && v <= 10000000;
+    }
+
+    function validOptionalScore(data, field) {
+      return !(field in data) || validScore(data[field]);
+    }
+
+    // SEC-12: Chặn tự bơm điểm nhảy vọt bất thường trong 1 lần ghi (vẫn cho phép reset điểm về 0)
+    function validScoreDelta(field, maxStep) {
+      let oldVal = (resource != null && field in resource.data && resource.data[field] is number)
+        ? resource.data[field]
+        : 0;
+      let newVal = (field in request.resource.data) ? request.resource.data[field] : oldVal;
+      return validScore(newVal) && (newVal - oldVal) <= maxStep;
+    }
+
+    function validPhotoUrl(data) {
+      return !('photoURL' in data) || (
+        data.photoURL is string &&
+        data.photoURL.size() <= 1000 &&
+        (data.photoURL.size() == 0 || data.photoURL.matches('^https://.*'))
+      );
+    }
+
+    function validDisplayName(data, field) {
+      return !(field in data) || (
+        data[field] is string &&
+        data[field].size() <= 100 &&
+        (isAdmin() || !data[field].matches('(?i).*\\b(admin|quản trị viên|system)\\b.*'))
+      );
+    }
+
+    // Xác thực Admin bằng Custom Claim 'admin == true' hoặc email ĐÃ XÁC MINH
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        (request.auth.token.email_verified == true &&
+         request.auth.token.email is string &&
+         hashing.sha256(request.auth.token.email.lower().toUtf8()).toHexString().lower() == "26203d980cb2520d3ff0c72d1ff4fd0927e6aeec9c083a728637c1219a911d26")
+      );
+    }
+
+    // 1. BẢNG XẾP HẠNG TỔNG HỢP TOÀN HỆ THỐNG (LATERANO STUDY)
+    match /hihi_leaderboard/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid)
+                   && request.resource.data.keys().hasOnly([
+                     'uid', 'name', 'displayName', 'photoURL', 'email',
+                     'total_score', 'tuvung_score', 'chinhta_score', 'dich_score',
+                     'weekKey', 'week_score', 'week_tuvung', 'week_chinhta', 'week_dich',
+                     'monthKey', 'month_score', 'month_tuvung', 'month_chinhta', 'month_dich',
+                     'monthly', 'lastActive', 'lastPlayed', 'updatedAt',
+                     'wpm', 'acc', 'words_learned', 'streak', 'streak_days', 'sentences'
+                   ])
+                   && (!('uid' in request.resource.data) || request.resource.data.uid == uid)
+                   && validScoreDelta('total_score', 5000)
+                   && validScoreDelta('tuvung_score', 5000)
+                   && validScoreDelta('chinhta_score', 5000)
+                   && validScoreDelta('dich_score', 5000)
+                   && validOptionalScore(request.resource.data, 'week_score')
+                   && validOptionalScore(request.resource.data, 'month_score')
+                   && validOptionalScore(request.resource.data, 'week_tuvung')
+                   && validOptionalScore(request.resource.data, 'week_chinhta')
+                   && validOptionalScore(request.resource.data, 'week_dich')
+                   && validOptionalScore(request.resource.data, 'month_tuvung')
+                   && validOptionalScore(request.resource.data, 'month_chinhta')
+                   && validOptionalScore(request.resource.data, 'month_dich')
+                   && (!('weekKey' in request.resource.data) || (request.resource.data.weekKey is string && request.resource.data.weekKey.size() <= 16))
+                   && (!('monthKey' in request.resource.data) || (request.resource.data.monthKey is string && request.resource.data.monthKey.size() <= 16))
+                   && (!('monthly' in request.resource.data) || (request.resource.data.monthly is map && request.resource.data.monthly.size() <= 60))
+                   && validDisplayName(request.resource.data, 'name')
+                   && validDisplayName(request.resource.data, 'displayName')
+                   && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 200))
+                   && validPhotoUrl(request.resource.data)
+                   && (!('wpm' in request.resource.data) || (request.resource.data.wpm is number && request.resource.data.wpm >= 0 && request.resource.data.wpm <= 350))
+                   && (!('acc' in request.resource.data) || (request.resource.data.acc is number && request.resource.data.acc >= 0 && request.resource.data.acc <= 100))
+                   && (!('words_learned' in request.resource.data) || (request.resource.data.words_learned is number && request.resource.data.words_learned >= 0 && request.resource.data.words_learned <= 1000000))
+                   && (!('sentences' in request.resource.data) || (request.resource.data.sentences is number && request.resource.data.sentences >= 0 && request.resource.data.sentences <= 1000000))
+                   && (!('streak' in request.resource.data) || (request.resource.data.streak is number && request.resource.data.streak >= 0 && request.resource.data.streak <= 5000))
+                   && (!('streak_days' in request.resource.data) || (request.resource.data.streak_days is number && request.resource.data.streak_days >= 0 && request.resource.data.streak_days <= 5000));
+    }
+
+    // 2. BẢNG XẾP HẠNG & ĐỒNG BỘ TIẾN ĐỘ TỪ VỰNG
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid)
+                   && request.resource.data.keys().size() <= 45
+                   && validScoreDelta('score', 5000)
+                   && validScoreDelta('score_en', 5000)
+                   && validScoreDelta('score_id', 5000)
+                   && validOptionalScore(request.resource.data, 'score_week_en')
+                   && validOptionalScore(request.resource.data, 'score_month_en')
+                   && validOptionalScore(request.resource.data, 'score_week_id')
+                   && validOptionalScore(request.resource.data, 'score_month_id')
+                   && validDisplayName(request.resource.data, 'displayName')
+                   && validPhotoUrl(request.resource.data);
+    }
+
+    // 3. CHỦ ĐỀ TỪ VỰNG TÙY CHỈNH (CUSTOM TOPICS)
+    match /hihi_custom_topics/{topicId} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && request.resource.data.keys().hasOnly(['name', 'lang', 'langName', 'flag', 'words', 'createdAt', 'updatedAt', 'createdBy'])
+                   && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+                   && request.resource.data.lang is string && request.resource.data.lang.size() >= 2 && request.resource.data.lang.size() <= 10
+                   && request.resource.data.words is list && request.resource.data.words.size() > 0 && request.resource.data.words.size() <= 500;
+    }
+
+    // 4. DỮ LIỆU CÁ NHÂN BẤM HUYỆT
+    match /acupoints/{docId} {
+      allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
+      allow create: if isAuthenticated()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid', 'group', 'name', 'desc', 'image', 'treats', 'caution', 'srsLevel', 'nextReview', 'createdAt', 'updatedAt']);
+      allow update: if isAuthenticated()
+                    && resource.data.uid == request.auth.uid
+                    && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid)
+                    && request.resource.data.keys().hasOnly(['uid', 'group', 'name', 'desc', 'image', 'treats', 'caution', 'srsLevel', 'nextReview', 'createdAt', 'updatedAt']);
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    match /combos/{docId} {
+      allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
+      allow create: if isAuthenticated()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().size() <= 15;
+      allow update: if isAuthenticated()
+                    && resource.data.uid == request.auth.uid
+                    && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid)
+                    && request.resource.data.keys().size() <= 15;
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    match /attendance/{docId} {
+      allow read: if isAuthenticated() && resource.data.uid == request.auth.uid;
+      allow create: if isAuthenticated()
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid', 'date', 'timestamp']);
+      allow update: if isAuthenticated()
+                    && resource.data.uid == request.auth.uid
+                    && (!('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid)
+                    && request.resource.data.keys().hasOnly(['uid', 'date', 'timestamp']);
+      allow delete: if isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    // 5. HỒ SƠ VÀ THÀNH TÍCH CHUỖI HỌC (Streak Profiles)
+    match /profiles/{uid} {
+      allow read: if true;
+      allow write: if isOwner(uid)
+                   && request.resource.data.keys().hasOnly(['uid', 'streak', 'name', 'displayName', 'photoURL', 'lastActive', 'title', 'updatedAt'])
+                   && (!('streak' in request.resource.data) || (request.resource.data.streak is number && request.resource.data.streak >= 0 && request.resource.data.streak <= 5000))
+                   && validDisplayName(request.resource.data, 'name')
+                   && validDisplayName(request.resource.data, 'displayName')
+                   && (!('title' in request.resource.data) || (request.resource.data.title is string && request.resource.data.title.size() <= 100))
+                   && validPhotoUrl(request.resource.data);
+    }
+
+    // Chặn toàn bộ các document/collection khác ngoài danh mục cho phép
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

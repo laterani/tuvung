@@ -1,0 +1,65 @@
+{
+  "name": "Các hoạt động liên quan đến du lịch (Travel Activities)",
+  "words": [
+    {
+      "english": "Travel",
+      "ipa": "/ˈtræv.əl/",
+      "vietnamese": "Đi du lịch, sự đi lại",
+      "example": "I love to travel to new countries."
+    },
+    {
+      "english": "Trip",
+      "ipa": "/trɪp/",
+      "vietnamese": "Chuyến đi ngắn ngày",
+      "example": "We went on a short trip to the beach last weekend."
+    },
+    {
+      "english": "Journey",
+      "ipa": "/ˈdʒɜːr.ni/",
+      "vietnamese": "Hành trình, chuyến đi dài",
+      "example": "The long journey across the desert was challenging."
+    },
+    {
+      "english": "Vacation (Holiday – UK)",
+      "ipa": "/veɪˈkeɪ.ʃən/ /ˈhɒl.ə.deɪ/",
+      "vietnamese": "Kỳ nghỉ",
+      "example": "We are planning a family vacation next summer."
+    },
+    {
+      "english": "Visit",
+      "ipa": "/ˈvɪz.ɪt/",
+      "vietnamese": "Thăm quan, chuyến thăm",
+      "example": "They plan to visit their relatives next month."
+    },
+    {
+      "english": "Explore",
+      "ipa": "/ɪkˈsplɔːr/",
+      "vietnamese": "Khám phá",
+      "example": "Let's explore the old castle and its surroundings."
+    },
+    {
+      "english": "Sightseeing",
+      "ipa": "/ˈsaɪtˌsiː.ɪŋ/",
+      "vietnamese": "Tham quan ngắm cảnh",
+      "example": "We spent the whole day sightseeing in the city."
+    },
+    {
+      "english": "Book (a ticket/hotel)",
+      "ipa": "/bʊk/",
+      "vietnamese": "Đặt (vé/khách sạn)",
+      "example": "I need to book a flight for my trip to London."
+    },
+    {
+      "english": "Check in/Check out",
+      "ipa": "/tʃek ɪn/ /tʃek aʊt/",
+      "vietnamese": "Nhận phòng/Trả phòng",
+      "example": "We need to check in before 3 PM and check out by noon."
+    },
+    {
+      "english": "Pack (a suitcase/bag)",
+      "ipa": "/pæk/",
+      "vietnamese": "Đóng gói (vali/túi)",
+      "example": "Don't forget to pack your toothbrush and passport."
+    }
+  ]
+}

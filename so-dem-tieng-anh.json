@@ -1,0 +1,209 @@
+{
+  "name": "Số Đếm (0 - 1 Tỷ)",
+  "words": [
+    {
+      "english": "zero",
+      "ipa": "/ˈzɪərəʊ/",
+      "vietnamese": "số 0",
+      "example": "The score was three to zero."
+    },
+    {
+      "english": "one",
+      "ipa": "/wʌn/",
+      "vietnamese": "số 1",
+      "example": "I only have one apple left."
+    },
+    {
+      "english": "two",
+      "ipa": "/tuː/",
+      "vietnamese": "số 2",
+      "example": "There are two tickets for the concert."
+    },
+    {
+      "english": "three",
+      "ipa": "/θriː/",
+      "vietnamese": "số 3",
+      "example": "A triangle has three sides."
+    },
+    {
+      "english": "four",
+      "ipa": "/fɔːr/",
+      "vietnamese": "số 4",
+      "example": "My car has four wheels."
+    },
+    {
+      "english": "five",
+      "ipa": "/faɪv/",
+      "vietnamese": "số 5",
+      "example": "She will be five years old tomorrow."
+    },
+    {
+      "english": "six",
+      "ipa": "/sɪks/",
+      "vietnamese": "số 6",
+      "example": "There are six eggs in the box."
+    },
+    {
+      "english": "seven",
+      "ipa": "/ˈsev(ə)n/",
+      "vietnamese": "số 7",
+      "example": "A week has seven days."
+    },
+    {
+      "english": "eight",
+      "ipa": "/eɪt/",
+      "vietnamese": "số 8",
+      "example": "We start work at eight o'clock."
+    },
+    {
+      "english": "nine",
+      "ipa": "/naɪn/",
+      "vietnamese": "số 9",
+      "example": "The bus leaves at nine thirty."
+    },
+    {
+      "english": "ten",
+      "ipa": "/ten/",
+      "vietnamese": "số 10",
+      "example": "Please wait for ten minutes."
+    },
+    {
+      "english": "eleven",
+      "ipa": "/ɪˈlev(ə)n/",
+      "vietnamese": "số 11",
+      "example": "I have eleven fingers and toes in total."
+    },
+    {
+      "english": "twelve",
+      "ipa": "/twelv/",
+      "vietnamese": "số 12",
+      "example": "There are twelve months in a year."
+    },
+    {
+      "english": "thirteen",
+      "ipa": "/ˌθɜːrˈtiːn/",
+      "vietnamese": "số 13",
+      "example": "Today is the thirteenth of May."
+    },
+    {
+      "english": "fourteen",
+      "ipa": "/ˌfɔːrˈtiːn/",
+      "vietnamese": "số 14",
+      "example": "The train leaves on track fourteen."
+    },
+    {
+      "english": "fifteen",
+      "ipa": "/ˌfɪfˈtiːn/",
+      "vietnamese": "số 15",
+      "example": "The package weighs fifteen kilograms."
+    },
+    {
+      "english": "sixteen",
+      "ipa": "/ˌsɪksˈtiːn/",
+      "vietnamese": "số 16",
+      "example": "The movie is rated for ages sixteen and up."
+    },
+    {
+      "english": "seventeen",
+      "ipa": "/ˌsevənˈtiːn/",
+      "vietnamese": "số 17",
+      "example": "He is seventeen years old."
+    },
+    {
+      "english": "eighteen",
+      "ipa": "/ˌeɪˈtiːn/",
+      "vietnamese": "số 18",
+      "example": "The legal drinking age is eighteen."
+    },
+    {
+      "english": "nineteen",
+      "ipa": "/ˌnaɪnˈtiːn/",
+      "vietnamese": "số 19",
+      "example": "The year was nineteen ninety-nine."
+    },
+    {
+      "english": "twenty",
+      "ipa": "/ˈtwenti/",
+      "vietnamese": "số 20",
+      "example": "I need twenty dollars for the book."
+    },
+    {
+      "english": "thirty",
+      "ipa": "/ˈθɜːrti/",
+      "vietnamese": "số 30",
+      "example": "The room temperature is thirty degrees Celsius."
+    },
+    {
+      "english": "forty",
+      "ipa": "/ˈfɔːrti/",
+      "vietnamese": "số 40",
+      "example": "The speed limit is forty miles per hour."
+    },
+    {
+      "english": "fifty",
+      "ipa": "/ˈfɪfti/",
+      "vietnamese": "số 50",
+      "example": "Half of a hundred is fifty."
+    },
+    {
+      "english": "sixty",
+      "ipa": "/ˈsɪksti/",
+      "vietnamese": "số 60",
+      "example": "The duration of the meeting is sixty minutes."
+    },
+    {
+      "english": "seventy",
+      "ipa": "/ˈsevənti/",
+      "vietnamese": "số 70",
+      "example": "My grandfather is seventy years old."
+    },
+    {
+      "english": "eighty",
+      "ipa": "/ˈeɪti/",
+      "vietnamese": "số 80",
+      "example": "The flight was delayed for eighty minutes."
+    },
+    {
+      "english": "ninety",
+      "ipa": "/ˈnaɪnti/",
+      "vietnamese": "số 90",
+      "example": "The old house was built in the ninety's."
+    },
+    {
+      "english": "one hundred",
+      "ipa": "/wʌn ˈhʌndrəd/",
+      "vietnamese": "số 100",
+      "example": "A full score is one hundred points."
+    },
+    {
+      "english": "one thousand",
+      "ipa": "/wʌn ˈθaʊz(ə)nd/",
+      "vietnamese": "số 1.000 (một nghìn)",
+      "example": "This laptop costs over one thousand dollars."
+    },
+    {
+      "english": "ten thousand",
+      "ipa": "/ten ˈθaʊz(ə)nd/",
+      "vietnamese": "số 10.000 (mười nghìn)",
+      "example": "The stadium can hold ten thousand people."
+    },
+    {
+      "english": "one hundred thousand",
+      "ipa": "/wʌn ˈhʌndrəd ˈθaʊz(ə)nd/",
+      "vietnamese": "số 100.000 (một trăm nghìn)",
+      "example": "He won one hundred thousand dollars in the lottery."
+    },
+    {
+      "english": "one million",
+      "ipa": "/wʌn ˈmɪljən/",
+      "vietnamese": "số 1.000.000 (một triệu)",
+      "example": "The city has a population of over one million."
+    },
+    {
+      "english": "one billion",
+      "ipa": "/wʌn ˈbɪljən/",
+      "vietnamese": "số 1.000.000.000 (một tỷ)",
+      "example": "The project budget is one billion dollars."
+    }
+  ]
+}
