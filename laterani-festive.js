@@ -1488,6 +1488,7 @@
       writePrefs(next);
       syncPauseUi();
       if (engine) engine.setPaused(isPaused);
+      emitFestiveState();
     });
 
     const closeBtn = document.createElement('button');
@@ -1517,6 +1518,57 @@
     if (opts.showWish !== false) {
       showToast(copy.wish, Boolean(opts.forceToast));
     }
+    emitFestiveState();
+  }
+
+  let dayTimer = null;
+  let lastDayKey = '';
+
+  function getDayKey(solar) {
+    return `${solar.year}-${String(solar.month).padStart(2, '0')}-${String(solar.day).padStart(2, '0')}`;
+  }
+
+  function emitFestiveState() {
+    const state = {
+      theme: currentSeason ? currentSeason.theme : null,
+      active: Boolean(currentSeason),
+      paused: Boolean(isPaused),
+      isSnowActive: Boolean(currentSeason && currentSeason.theme === 'christmas'),
+      year: currentSeason ? currentSeason.year : null,
+    };
+    window.__lateraniFestiveState = state;
+    try {
+      window.dispatchEvent(new CustomEvent('laterani:festive-change', { detail: state }));
+    } catch (_) {}
+  }
+
+  function checkDayRollover() {
+    const today = getVietnamToday();
+    const key = getDayKey(today);
+    if (key === lastDayKey) return;
+    lastDayKey = key;
+    const nextSeason = detectActiveSeason();
+    const prevId = currentSeason ? `${currentSeason.theme}-${currentSeason.year}-${currentSeason.isPreview}` : 'none';
+    const nextId = nextSeason ? `${nextSeason.theme}-${nextSeason.year}-${nextSeason.isPreview}` : 'none';
+    if (prevId !== nextId) {
+      renderSeason(nextSeason, { showWish: Boolean(nextSeason), forceToast: false });
+      if (!nextSeason) emitFestiveState();
+    }
+  }
+
+  function scheduleNextVietnamMidnightCheck() {
+    if (dayTimer) clearTimeout(dayTimer);
+    // Tính thời gian còn lại đến 00:00:05 ngày hôm sau theo giờ Việt Nam (UTC+7)
+    const nowMs = Date.now();
+    const vnOffsetMs = 7 * 3600 * 1000;
+    const vnNowMs = nowMs + vnOffsetMs;
+    const dayMs = 86400 * 1000;
+    const nextMidnightVnMs = (Math.floor(vnNowMs / dayMs) + 1) * dayMs + 5000;
+    const delayMs = Math.max(10000, Math.min(dayMs + 10000, nextMidnightVnMs - vnNowMs));
+    dayTimer = setTimeout(() => {
+      checkDayRollover();
+      scheduleNextVietnamMidnightCheck();
+    }, delayMs);
   }
 
   function setPreview(mode, forceToast = false) {
@@ -1527,6 +1579,7 @@
       writePrefs(nextPrefs);
       const autoSeason = computeAutoSeason();
       renderSeason(autoSeason, { showWish: Boolean(autoSeason), forceToast });
+      if (!autoSeason) emitFestiveState();
       return autoSeason;
     }
     if (mode === 'off') {
@@ -1534,6 +1587,7 @@
       writePrefs(nextPrefs);
       teardownVisuals();
       currentSeason = null;
+      emitFestiveState();
       return null;
     }
     if (VALID_THEMES.includes(mode)) {
@@ -1558,13 +1612,18 @@
     writePrefs(nextPrefs);
     teardownVisuals();
     currentSeason = null;
+    emitFestiveState();
   }
 
   function init() {
+    lastDayKey = getDayKey(getVietnamToday());
     const season = detectActiveSeason();
     if (season) {
       renderSeason(season, { showWish: true, forceToast: false });
+    } else {
+      emitFestiveState();
     }
+    scheduleNextVietnamMidnightCheck();
 
     document.addEventListener('click', (e) => {
       if (menuEl && !menuEl.hidden && dockEl && !dockEl.contains(e.target)) {
@@ -1591,6 +1650,10 @@
     });
 
     document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        checkDayRollover();
+        scheduleNextVietnamMidnightCheck();
+      }
       if (engine) engine.handleVisibility();
     });
 
@@ -1607,7 +1670,9 @@
 
   window.lateraniFestive = {
     getSeason: () => currentSeason,
+    getState: () => window.__lateraniFestiveState || { theme: null, active: false, paused: false, isSnowActive: false, year: null },
     computeAutoSeason,
+    checkDayRollover,
     setPreview,
     togglePause: () => {
       const btn = dockEl && dockEl.querySelector('.lf-pill-toggle');
